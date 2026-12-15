@@ -4,12 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <style>
     table {width : 600px;}
 </style>
 <body>
-    <h1>게시판</h1>
+    <h1><%= isHot ? '🔥 Hot 게시물' : '게시판' %></h1>
+    <p class="userbar"><%= username %>님 | <a href="/users/logout">로그아웃</a></p>
+    <div class="toolbar">
+        <a href="/board/write">[글쓰기]</a>
+        <% if (isHot) { %>
+        <a class="btn-sub" href="/board/list">전체 글</a>
+        <% } else { %>
+        <a class="btn-sub" href="/board/hot">🔥 Hot 게시물</a>
+        <% } %>
+        <form class="search" action="/board/list" method="get">
+            <input type="text" name="q" value="<%= q %>" placeholder="제목/내용 검색">
+            <input type="submit" value="검색">
+        </form>
+    </div>
+    <% if (q) { %>
+    <p>'<%= q %>' 검색 결과 · <a href="/board/list">검색 취소</a></p>
+    <% } %>
     <table>
         <tr>
             <th>글번호</th>
@@ -18,19 +35,22 @@
             <th>작성일</th>
             <th>조회</th>
         </tr>
-        <% for (const row of rows) { %>
+        <% for(let i = 0; i < rows.length ; i++) {
+            let row = rows[i]; %>
+        
         <tr>
             <td><%=row.idx%></td>
             <td><%=row.userid%></td>
-            <td><a href="/board/view/<%=row.idx%>"><%=row.title%></a></td>
+            <td><% if (hotIds.includes(row.idx)) { %><span class="hot">HOT</span> <% } %><a href="/board/view/<%=row.idx%>?page=<%=page%>"><%=row.title%></a><% if (row.cmt_cnt > 0) { %><span class="cmt-cnt">[<%= row.cmt_cnt %>]</span><% } %></td>
             <td><%=row.reg_date%></td>
             <td><%=row.hit%></td>
         </tr>
         <% } %>
-        <% if (rows.length === 0) { %>
-        <tr><td colspan="5">등록된 게시글이 없습니다.</td></tr>
+        <% if (rows.length == 0) { %>
+        <tr><td colspan="5"><%= isHot ? '최근 일주일 동안 Hot 게시물이 없습니다.' : '게시글이 없습니다.' %></td></tr>
         <% } %>
     </table>
+    <% if (!isHot) { %>
     <%
         let prev = page - 1;
         let next = page + 1;
@@ -39,16 +59,17 @@
         <tr>
             <td width="33%">
             <% if ( prev >= 0) { %>
-                <a href="/board/list/<%=prev%>">[이전]</a>
+                <a href="/board/list/<%=prev%><%= q ? '?q=' + encodeURIComponent(q) : '' %>">[이전]</a>
             <% } %>
             </td>
             <td></td>
             <td width="33%">
                 <% if ( next < totalPage) { %>
-                <a href="/board/list/<%=next%>">[다음]</a>
+                <a href="/board/list/<%=next%><%= q ? '?q=' + encodeURIComponent(q) : '' %>">[다음]</a>
             <% } %>    </td>
         </tr>
     </table>
+    <% } %>
 
 </body>
 </html>

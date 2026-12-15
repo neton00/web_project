@@ -1,0 +1,193 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 0 16px 40px;
+    background: #dae0e6;              
+    font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 14px;
+    color: #1c1c1c;
+}
+
+
+h1 {
+    margin: 0 -16px 20px;
+    padding: 12px 24px;
+    background: #fff;
+    border-bottom: 1px solid #ccc;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+h1::before {                           
+    content: '';
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ff4500;
+}
+
+table {
+    width: 100% !important;           
+    max-width: 680px;
+    margin: 0 auto 12px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+table:hover { border-color: #898989; }
+td { padding: 10px 14px; vertical-align: top; }
+td:first-child { color: #7c7c7c; font-size: 12px; white-space: nowrap; }
+
+table:has(th) {                    
+    background: transparent;
+    border: none;
+    border-spacing: 0 8px;               
+}
+th {
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7c7c7c;
+    text-align: left;
+    text-transform: uppercase;
+}
+table:has(th) td {
+    background: #fff;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    padding: 14px;
+}
+table:has(th) td:first-child { border-left: 1px solid #ccc; border-radius: 6px 0 0 6px; }
+table:has(th) td:last-child  { border-right: 1px solid #ccc; border-radius: 0 6px 6px 0; }
+table:has(th) tr:hover td { border-color: #898989; }
+table:has(th) td:nth-child(3) a {       /* 글 제목 크게 */
+    font-size: 16px;
+    font-weight: 600;
+    color: #1c1c1c;
+}
+
+a { color: #0079d3; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: #f6f7f8;
+    border: 1px solid #edeff1;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+input:focus, textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: #0079d3;
+}
+
+input[type="submit"],
+input[type="reset"],
+button {
+    padding: 7px 20px;
+    margin-right: 6px;
+    border: 1px solid #ff4500;
+    border-radius: 999px;
+    background: #ff4500;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+input[type="submit"]:hover, button:hover { background: #e03d00; }
+input[type="reset"] {                   /* 취소/초기화는 흰 버튼 */
+    background: #fff;
+    color: #ff4500;
+}
+
+p {
+    max-width: 680px;
+    margin: 0 auto 12px;
+}
+a[href="/board/write"] {
+    display: inline-block;
+    padding: 7px 20px;
+    border-radius: 999px;
+    background: #ff4500;
+    color: #fff;
+    font-weight: 700;
+}
+a[href="/board/write"]:hover { background: #e03d00; text-decoration: none; }
+
+/* ===== 추가 기능 ===== */
+/* 사용자 이름 / 로그아웃 */
+.userbar { text-align: right; color: #7c7c7c; font-size: 13px; }
+
+/* 목록 위 버튼 + 검색 */
+.toolbar {
+    max-width: 680px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-sub {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid #ff4500;
+    border-radius: 999px;
+    background: #fff;
+    color: #ff4500;
+    font-weight: 700;
+}
+.btn-sub:hover { background: #fff3ee; text-decoration: none; }
+.search { margin-left: auto; display: flex; gap: 6px; }
+.search input[type="text"] { width: 180px; border-radius: 999px; }
+.search input[type="submit"] { margin: 0; }
+
+/* HOT 표시 */
+.hot {
+    display: inline-block;
+    padding: 1px 6px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: #ff4500;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+/* 댓글 */
+.comments {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.comments h3 { margin: 0 0 10px; font-size: 14px; }
+.comment {
+    padding: 8px 0 8px 12px;
+    border-left: 2px solid #edeff1;
+    margin-bottom: 8px;
+}
+.comment-meta { font-size: 12px; color: #7c7c7c; margin-bottom: 4px; }
+.comments textarea { margin: 8px 0; }
+.link-btn {
+    padding: 0 4px;
+    border: none;
+    background: none;
+    color: #7c7c7c;
+    font-size: 12px;
+    font-weight: normal;
+}
+.link-btn:hover { background: none; color: #ff4500; text-decoration: underline; }
+/* 댓글 수 */
+.cmt-cnt { margin-left: 4px; color: #ff4500; font-size: 12px; font-weight: 700; }

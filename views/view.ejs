@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글 보기</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <style>
     table {width : 500px;}
 </style>
 <body>
     <h1>글 보기</h1>
+    <p class="userbar"><%= username %>님 | <a href="/users/logout">로그아웃</a></p>
         <table>
             <tr>
                 <td>작성자</td>
@@ -35,14 +37,37 @@
             </tr>
         </table>
         <table>
+            <% if (isOwner) { %>
             <tr>
                 <td width="50%"><a href="/board/edit/<%= row.idx %>">[수정]</a></td>
                 <td><a href="/board/del/<%= row.idx %>">[삭제]</a></td>
             </tr>
+            <% } %>
             <tr>
-                <td colspan="2"><a href="/board/list">[목록]</a></td>
+                <td colspan="2"><a href="/board/list/<%= page %>">[목록]</a></td>
             </tr>
         </table>
+
+        <!-- 댓글 -->
+        <div class="comments">
+            <h3>댓글 <%= comments.length %>개</h3>
+            <% for (const c of comments) { %>
+            <div class="comment">
+                <div class="comment-meta"><b><%= c.userid %></b> · <%= c.reg_date %>
+                <% if (c.userid === userId) { %>
+                    <form action="/board/comment/<%= c.cidx %>/del" method="post" style="display:inline">
+                        <button class="link-btn" type="submit">삭제</button>
+                    </form>
+                <% } %>
+                </div>
+                <div><%= c.content %></div>
+            </div>
+            <% } %>
+            <form action="/board/view/<%= row.idx %>/comment" method="post">
+                <textarea name="content" rows="3" placeholder="댓글을 입력하세요" required></textarea>
+                <input type="submit" value="댓글 등록">
+            </form>
+        </div>
 
 </body>
 </html>
